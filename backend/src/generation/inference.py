@@ -72,8 +72,8 @@ class MathSolverInference:
         self,
         problem: str,
         system_prompt: str = None,
-        max_tokens: int = 512,
-        temperature: float = 0.7,
+        max_tokens: int = 1024,
+        temperature: float = 0.0,
         use_tools: bool = None,
         return_raw: bool = False
     ) -> Dict:

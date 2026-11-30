@@ -1,0 +1,45 @@
+Using the latest cached version of the dataset since gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at C:\Users\Lenovo\.cache\huggingface\datasets\gsm8k\main\0.0.0\740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Sep  9 16:08:53 2026).
+cot_v2_full 32/1319  0.5m elapsed, eta 19.3m
+cot_v2_full 64/1319  0.9m elapsed, eta 18.1m
+cot_v2_full 96/1319  1.4m elapsed, eta 18.3m
+cot_v2_full 128/1319  7.5m elapsed, eta 69.4m
+cot_v2_full 160/1319  8.0m elapsed, eta 57.7m
+cot_v2_full 192/1319  8.6m elapsed, eta 50.3m
+cot_v2_full 224/1319  9.4m elapsed, eta 45.8m
+cot_v2_full 256/1319  9.9m elapsed, eta 41.1m
+cot_v2_full 288/1319  10.5m elapsed, eta 37.5m
+cot_v2_full 320/1319  11.2m elapsed, eta 34.9m
+cot_v2_full 352/1319  11.8m elapsed, eta 32.3m
+cot_v2_full 384/1319  12.6m elapsed, eta 30.7m
+cot_v2_full 416/1319  13.1m elapsed, eta 28.5m
+cot_v2_full 448/1319  19.3m elapsed, eta 37.5m
+cot_v2_full 480/1319  19.9m elapsed, eta 34.7m
+cot_v2_full 512/1319  20.6m elapsed, eta 32.5m
+cot_v2_full 544/1319  26.8m elapsed, eta 38.2m
+cot_v2_full 576/1319  27.4m elapsed, eta 35.4m
+cot_v2_full 608/1319  28.1m elapsed, eta 32.9m
+cot_v2_full 640/1319  30.8m elapsed, eta 32.7m
+cot_v2_full 672/1319  37.6m elapsed, eta 36.2m
+cot_v2_full 704/1319  38.4m elapsed, eta 33.5m
+cot_v2_full 736/1319  39.2m elapsed, eta 31.1m
+cot_v2_full 768/1319  46.4m elapsed, eta 33.3m
+cot_v2_full 800/1319  53.5m elapsed, eta 34.7m
+cot_v2_full 832/1319  54.1m elapsed, eta 31.7m
+cot_v2_full 864/1319  61.8m elapsed, eta 32.5m
+cot_v2_full 896/1319  62.4m elapsed, eta 29.5m
+cot_v2_full 928/1319  63.7m elapsed, eta 26.8m
+cot_v2_full 960/1319  64.2m elapsed, eta 24.0m
+cot_v2_full 992/1319  65.7m elapsed, eta 21.7m
+cot_v2_full 1024/1319  66.5m elapsed, eta 19.2m
+cot_v2_full 1056/1319  67.1m elapsed, eta 16.7m
+cot_v2_full 1088/1319  67.8m elapsed, eta 14.4m
+cot_v2_full 1120/1319  76.9m elapsed, eta 13.7m
+cot_v2_full 1152/1319  81.2m elapsed, eta 11.8m
+cot_v2_full 1184/1319  84.2m elapsed, eta 9.6m
+cot_v2_full 1216/1319  84.9m elapsed, eta 7.2m
+cot_v2_full 1248/1319  86.3m elapsed, eta 4.9m
+cot_v2_full 1280/1319  87.0m elapsed, eta 2.7m
+cot_v2_full 1312/1319  94.0m elapsed, eta 0.5m
+cot_v2_full 1319/1319  94.7m elapsed, eta 0.0m
+RESULT {"label": "cot_v2_full", "mode": "cot", "adapter": "models/lora_adapter_v2", "n": 1319, "accuracy": 0.8589840788476119, "seconds": 5682.0, "sec_per_problem": 4.308}

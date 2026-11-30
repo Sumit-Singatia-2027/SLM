@@ -1,0 +1,24 @@
+5965 training examples
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+step 1/187 loss 0.0542 lr 5.56e-06 0.4m eta 80.5m
+step 11/187 loss 0.0539 lr 5.00e-05 6.5m eta 103.9m
+step 21/187 loss 0.0498 lr 4.94e-05 12.0m eta 94.5m
+step 31/187 loss 0.0506 lr 4.81e-05 18.8m eta 94.4m
+step 41/187 loss 0.0546 lr 4.61e-05 22.7m eta 80.7m
+step 51/187 loss 0.0546 lr 4.34e-05 26.7m eta 71.2m
+step 61/187 loss 0.0559 lr 4.02e-05 30.6m eta 63.3m
+step 71/187 loss 0.0458 lr 3.65e-05 34.6m eta 56.6m
+step 81/187 loss 0.0494 lr 3.24e-05 38.6m eta 50.5m
+step 91/187 loss 0.0447 lr 2.81e-05 42.8m eta 45.1m
+step 101/187 loss 0.0590 lr 2.37e-05 47.1m eta 40.1m
+step 111/187 loss 0.0508 lr 1.93e-05 51.3m eta 35.1m
+step 121/187 loss 0.0440 lr 1.51e-05 55.3m eta 30.1m
+step 131/187 loss 0.0529 lr 1.12e-05 59.1m eta 25.3m
+step 141/187 loss 0.0580 lr 7.80e-06 63.2m eta 20.6m
+step 151/187 loss 0.0521 lr 4.88e-06 67.0m eta 16.0m
+step 161/187 loss 0.0534 lr 2.59e-06 70.9m eta 11.4m
+step 171/187 loss 0.0587 lr 9.90e-07 75.0m eta 7.0m
+step 181/187 loss 0.0526 lr 1.40e-07 78.9m eta 2.6m
+step 187/187 loss 0.0497 lr 0.00e+00 81.2m eta 0.0m
+saved D:\SLM\backend\models\lora_adapter_v2

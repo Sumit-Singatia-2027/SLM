@@ -4,3 +4,9 @@ backend/evals/tool_benchmark_results.json
 backend/evals/router_eval_results.json
 __pycache__/
 *.pyc
+# local-only model copies (lora_adapter == v2; v3/old not shipped, old v1 is in git history)
+backend/models/lora_adapter_v2/
+backend/models/lora_adapter_v3/
+backend/models/lora_adapter_old_v1/
+backend/tool_benchmark_results.json
+.ipynb_checkpoints/

@@ -6,7 +6,15 @@ class PromptTemplate:
     SYSTEM_PROMPTS = {
         "default": "Solve the math problem below. Provide only the reasoning and the final answer.",
         
-        "with_tools": """Solve the math problem below. You have access to mathematical tools that you can call.
+        # Qwen2.5-Math's native tool-integrated-reasoning prompt: the model
+        # writes ```python blocks which the regex router sends to the
+        # sandboxed code_executor (sympy/numpy/math importable there).
+        "with_tools": "Please integrate natural language reasoning with programs to solve the problem above, "
+                      "and put your final answer within \\boxed{}.",
+
+        # Explicit JSON tool-call format (sympy_solver / numpy_calculator /
+        # matplotlib_plotter / code_executor / wolfram_alpha). Also routed.
+        "with_json_tools": """Solve the math problem below. You have access to mathematical tools that you can call.
 
 Available tools:
 - sympy_solver: For symbolic math (derivatives, integrals, equations, simplification)
@@ -53,7 +61,7 @@ params: {"query": "integrate x^2 from 0 to 5"}
 
 After receiving tool results, continue solving the problem. Provide clear reasoning and the final answer.""",
         
-        "step_by_step": "Solve the math problem below step by step. Show all your work and explain each step clearly.",
+        "step_by_step": "Please reason step by step, and put your final answer within \\boxed{}.",
         
         "concise": "Solve the math problem below. Provide only the final answer with minimal explanation.",
     }

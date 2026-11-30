@@ -1,0 +1,20 @@
+Using the latest cached version of the dataset since gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at C:\Users\Lenovo\.cache\huggingface\datasets\gsm8k\main\0.0.0\740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Sep  9 16:08:53 2026).
+✅ Registered tool: sympy_solver
+✅ Registered tool: numpy_calculator
+✅ Registered tool: code_executor
+64/200 acc=0.859 4.1m
+128/200 acc=0.867 8.8m
+192/200 acc=0.844 13.1m
+200/200 acc=0.850 13.8m
+RESULT {"label": "tools2_base_200", "mode": "tools", "adapter": null, "n": 200, "accuracy": 0.85, "seconds": 827.1, "sec_per_problem": 4.136, "frac_using_tools": 1.0}
+Using the latest cached version of the dataset since gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at C:\Users\Lenovo\.cache\huggingface\datasets\gsm8k\main\0.0.0\740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Sep  9 16:08:53 2026).
+✅ Registered tool: sympy_solver
+✅ Registered tool: numpy_calculator
+✅ Registered tool: code_executor
+64/200 acc=0.859 7.1m
+128/200 acc=0.875 13.5m
+192/200 acc=0.870 16.9m
+200/200 acc=0.875 17.9m
+RESULT {"label": "tools2_v2_200", "mode": "tools", "adapter": "models/lora_adapter", "n": 200, "accuracy": 0.875, "seconds": 1074.6, "sec_per_problem": 5.373, "frac_using_tools": 1.0}

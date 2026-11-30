@@ -1,0 +1,37 @@
+Using the latest cached version of the dataset since gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at C:\Users\Lenovo\.cache\huggingface\datasets\gsm8k\main\0.0.0\740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Sep  9 16:08:53 2026).
+cot_v2_maj5_200 6/200  0.4m elapsed, eta 13.9m
+cot_v2_maj5_200 12/200  0.9m elapsed, eta 14.9m
+cot_v2_maj5_200 18/200  1.6m elapsed, eta 16.3m
+cot_v2_maj5_200 24/200  2.4m elapsed, eta 17.3m
+cot_v2_maj5_200 30/200  2.8m elapsed, eta 15.9m
+cot_v2_maj5_200 36/200  3.8m elapsed, eta 17.3m
+cot_v2_maj5_200 42/200  4.5m elapsed, eta 16.9m
+cot_v2_maj5_200 48/200  5.0m elapsed, eta 15.9m
+cot_v2_maj5_200 54/200  5.6m elapsed, eta 15.1m
+cot_v2_maj5_200 60/200  6.3m elapsed, eta 14.7m
+cot_v2_maj5_200 66/200  7.1m elapsed, eta 14.4m
+cot_v2_maj5_200 72/200  7.6m elapsed, eta 13.6m
+cot_v2_maj5_200 78/200  8.2m elapsed, eta 12.8m
+cot_v2_maj5_200 84/200  8.8m elapsed, eta 12.1m
+cot_v2_maj5_200 90/200  9.5m elapsed, eta 11.6m
+cot_v2_maj5_200 96/200  10.1m elapsed, eta 10.9m
+cot_v2_maj5_200 102/200  10.6m elapsed, eta 10.2m
+cot_v2_maj5_200 108/200  13.3m elapsed, eta 11.4m
+cot_v2_maj5_200 114/200  14.7m elapsed, eta 11.1m
+cot_v2_maj5_200 120/200  15.4m elapsed, eta 10.2m
+cot_v2_maj5_200 126/200  16.0m elapsed, eta 9.4m
+cot_v2_maj5_200 132/200  17.1m elapsed, eta 8.8m
+cot_v2_maj5_200 138/200  23.3m elapsed, eta 10.5m
+cot_v2_maj5_200 144/200  24.1m elapsed, eta 9.4m
+cot_v2_maj5_200 150/200  24.9m elapsed, eta 8.3m
+cot_v2_maj5_200 156/200  25.5m elapsed, eta 7.2m
+cot_v2_maj5_200 162/200  26.3m elapsed, eta 6.2m
+cot_v2_maj5_200 168/200  27.1m elapsed, eta 5.2m
+cot_v2_maj5_200 174/200  27.8m elapsed, eta 4.2m
+cot_v2_maj5_200 180/200  28.5m elapsed, eta 3.2m
+cot_v2_maj5_200 186/200  29.3m elapsed, eta 2.2m
+cot_v2_maj5_200 192/200  30.0m elapsed, eta 1.2m
+cot_v2_maj5_200 198/200  31.4m elapsed, eta 0.3m
+cot_v2_maj5_200 200/200  32.1m elapsed, eta 0.0m
+RESULT {"label": "cot_v2_maj5_200", "mode": "cot", "adapter": "models/lora_adapter_v2", "n": 200, "accuracy": 0.925, "seconds": 1924.2, "sec_per_problem": 9.621}

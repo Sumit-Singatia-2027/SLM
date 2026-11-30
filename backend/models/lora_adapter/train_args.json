@@ -1,0 +1,16 @@
+{
+ "data": "D:\\SLM\\backend\\data\\rft_train.jsonl",
+ "out": "D:\\SLM\\backend\\models\\lora_adapter_v2",
+ "base": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+ "per_problem": 2,
+ "hard_only": 1.01,
+ "epochs": 1.0,
+ "lr": 5e-05,
+ "r": 16,
+ "alpha": 32,
+ "micro_bs": 4,
+ "grad_accum": 8,
+ "max_len": 896,
+ "seed": 0,
+ "n_examples": 5965
+}

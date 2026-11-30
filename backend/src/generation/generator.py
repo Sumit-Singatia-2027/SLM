@@ -17,81 +17,37 @@ class MathGenerator:
     def generate_with_tools(
         self,
         messages: List[Dict],
-        max_new_tokens: int = 512,
-        temperature: float = 0.7,
+        max_new_tokens: int = 1024,
+        temperature: float = 0.0,
         **kwargs
     ) -> Dict:
-        """Generate with iterative tool calling"""
-        
-        conversation_history = messages.copy()
-        tool_calls_made = []
-        iteration = 0
-        
-        while iteration < self.max_tool_iterations:
-            # Generate response
-            raw_output = self.generate(
-                conversation_history,
-                max_new_tokens=max_new_tokens,
-                temperature=temperature,
-                **kwargs
-            )
-            
-            answer = self.extract_answer(raw_output)
-            
-            # Check for tool calls
-            if self.tool_router.detect_tool_call(answer):
-                # Parse tool call
-                tool_call = self.tool_router.parse_tool_call(answer)
-                
-                if tool_call:
-                    # Execute tool
-                    result = self.tool_router.execute_tool(tool_call)
-                    tool_calls_made.append({
-                        "tool": tool_call["tool_name"],
-                        "params": tool_call["params"],
-                        "result": result
-                    })
-                    
-                    # Inject result back
-                    answer_with_result = self.tool_router.inject_result(answer, result)
-                    
-                    # Add to conversation
-                    conversation_history.append({
-                        "role": "assistant",
-                        "content": answer_with_result
-                    })
-                    
-                    iteration += 1
-                    continue
-            
-            # No more tool calls, we're done
-            return {
-                "final_answer": answer,
-                "tool_calls": tool_calls_made,
-                "iterations": iteration,
-                "conversation": conversation_history
-            }
-        
-        # Max iterations reached
+        """Generate with the regex-routed tool loop (<= max_tool_iterations
+        tool calls, results injected into the same assistant turn).
+        See src/generation/tool_loop.py."""
+        if not hasattr(self, "_tool_loop"):
+            from src.generation.tool_loop import ToolLoop
+            self._tool_loop = ToolLoop(self.model, self.tokenizer, max_tool_calls=self.max_tool_iterations)
+        out = self._tool_loop.run([messages], max_new_tokens=max_new_tokens,
+                                  temperature=temperature, batch_size=1)[0]
         return {
-            "final_answer": answer,
-            "tool_calls": tool_calls_made,
-            "iterations": iteration,
-            "warning": "Max tool iterations reached",
-            "conversation": conversation_history
+            "final_answer": out["solution"],
+            "tool_calls": out["tool_calls"],
+            "iterations": len(out["tool_calls"]),
         }
-    
+
     def generate(
         self, 
         messages: List[Dict],
         max_new_tokens: int = 512,
-        temperature: float = 0.7,
-        top_p: float = 0.9,
-        top_k: int = 50,
-        do_sample: bool = True,
-        repetition_penalty: float = 1.1
+        temperature: float = 0.0,
+        top_p: float = 0.95,
+        top_k: int = None,
+        do_sample: bool = None,
+        repetition_penalty: float = 1.0
     ) -> str:
         """Generate response from messages"""
+        if do_sample is None:
+            do_sample = temperature is not None and temperature > 0
         
         # Format prompt using chat template
         formatted_prompt = self.tokenizer.apply_chat_template(
@@ -114,8 +70,8 @@ class MathGenerator:
             outputs = self.model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,
-                temperature=temperature,
-                top_p=top_p,
+                temperature=temperature if do_sample else None,
+                top_p=top_p if do_sample else None,
                 top_k=top_k,
                 do_sample=do_sample,
                 repetition_penalty=repetition_penalty,

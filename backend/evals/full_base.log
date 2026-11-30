@@ -1,0 +1,45 @@
+Using the latest cached version of the dataset since gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at C:\Users\Lenovo\.cache\huggingface\datasets\gsm8k\main\0.0.0\740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Sep  9 16:08:53 2026).
+cot_base_full 32/1319  0.5m elapsed, eta 19.6m
+cot_base_full 64/1319  0.9m elapsed, eta 18.5m
+cot_base_full 96/1319  1.5m elapsed, eta 19.0m
+cot_base_full 128/1319  7.9m elapsed, eta 73.5m
+cot_base_full 160/1319  8.5m elapsed, eta 61.4m
+cot_base_full 192/1319  9.2m elapsed, eta 54.1m
+cot_base_full 224/1319  10.0m elapsed, eta 48.8m
+cot_base_full 256/1319  10.8m elapsed, eta 44.8m
+cot_base_full 288/1319  11.4m elapsed, eta 40.7m
+cot_base_full 320/1319  18.6m elapsed, eta 58.1m
+cot_base_full 352/1319  19.3m elapsed, eta 53.0m
+cot_base_full 384/1319  22.6m elapsed, eta 55.0m
+cot_base_full 416/1319  32.5m elapsed, eta 70.4m
+cot_base_full 448/1319  40.0m elapsed, eta 77.8m
+cot_base_full 480/1319  40.6m elapsed, eta 70.9m
+cot_base_full 512/1319  41.3m elapsed, eta 65.1m
+cot_base_full 544/1319  48.3m elapsed, eta 68.8m
+cot_base_full 576/1319  55.3m elapsed, eta 71.4m
+cot_base_full 608/1319  58.1m elapsed, eta 67.9m
+cot_base_full 640/1319  59.1m elapsed, eta 62.7m
+cot_base_full 672/1319  66.2m elapsed, eta 63.8m
+cot_base_full 704/1319  66.8m elapsed, eta 58.4m
+cot_base_full 736/1319  67.5m elapsed, eta 53.5m
+cot_base_full 768/1319  74.9m elapsed, eta 53.8m
+cot_base_full 800/1319  75.6m elapsed, eta 49.1m
+cot_base_full 832/1319  76.4m elapsed, eta 44.7m
+cot_base_full 864/1319  83.6m elapsed, eta 44.0m
+cot_base_full 896/1319  84.3m elapsed, eta 39.8m
+cot_base_full 928/1319  85.1m elapsed, eta 35.9m
+cot_base_full 960/1319  86.8m elapsed, eta 32.5m
+cot_base_full 992/1319  88.9m elapsed, eta 29.3m
+cot_base_full 1024/1319  89.6m elapsed, eta 25.8m
+cot_base_full 1056/1319  90.3m elapsed, eta 22.5m
+cot_base_full 1088/1319  91.6m elapsed, eta 19.4m
+cot_base_full 1120/1319  96.4m elapsed, eta 17.1m
+cot_base_full 1152/1319  98.5m elapsed, eta 14.3m
+cot_base_full 1184/1319  101.9m elapsed, eta 11.6m
+cot_base_full 1216/1319  103.7m elapsed, eta 8.8m
+cot_base_full 1248/1319  104.6m elapsed, eta 5.9m
+cot_base_full 1280/1319  112.5m elapsed, eta 3.4m
+cot_base_full 1312/1319  116.8m elapsed, eta 0.6m
+cot_base_full 1319/1319  117.5m elapsed, eta 0.0m
+RESULT {"label": "cot_base_full", "mode": "cot", "adapter": null, "n": 1319, "accuracy": 0.846095526914329, "seconds": 7048.2, "sec_per_problem": 5.344}

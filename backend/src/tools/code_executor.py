@@ -25,8 +25,21 @@ from RestrictedPython import compile_restricted, safe_globals
 from RestrictedPython.Guards import (
     safe_builtins,
     guarded_iter_unpack_sequence,
+    guarded_unpack_sequence,
     full_write_guard,
+    safer_getattr,
 )
+import time
+import operator as _op
+
+_INPLACE = {'+=': _op.iadd, '-=': _op.isub, '*=': _op.imul, '/=': _op.itruediv,
+            '//=': _op.ifloordiv, '%=': _op.imod, '**=': _op.ipow}
+
+
+def _inplacevar(op, x, y):
+    if op not in _INPLACE:
+        raise SyntaxError(f"in-place operator {op} not allowed")
+    return _INPLACE[op](x, y)
 from RestrictedPython.Eval import default_guarded_getiter, default_guarded_getitem
 
 
@@ -48,80 +61,118 @@ class CodeExecutor(BaseTool):
             'list': list, 'dict': dict, 'tuple': tuple, 'bool': bool,
             'sorted': sorted, 'enumerate': enumerate, 'zip': zip,
             'sum': sum, 'min': min, 'max': max, 'abs': abs, 'len': len,
-            'range': range, 'print': print,
+            'range': range, 'set': set, 'pow': pow, 'divmod': divmod,
+            'any': any, 'all': all, 'map': map, 'filter': filter, 'reversed': reversed,
+            'isinstance': isinstance, 'complex': complex,
         }
 
-    def _build_restricted_globals(self):
+    # Pure-math modules the sandbox may import. Nothing with file/network/
+    # process access. Attribute access on them still goes through
+    # RestrictedPython's safer_getattr (blocks dunder/introspection escapes).
+    ALLOWED_MODULES = {
+        'math', 'cmath', 'numpy', 'sympy', 'fractions', 'decimal', 'itertools',
+        'functools', 'statistics', 'collections', 'operator', 'random', 'datetime',
+        '_strptime',  # pure-python helper datetime.strptime imports from C
+    }
+
+    def _guarded_import(self, name, globals=None, locals=None, fromlist=(), level=0):
+        # Only police imports written in the sandboxed snippet itself; allowed
+        # stdlib modules may lazily import their own internals (e.g.
+        # datetime.strptime -> _strptime) through this same hook.
+        caller = sys._getframe(1).f_globals.get('__name__')
+        if caller != '__code_executor__':
+            return __import__(name, globals, locals, fromlist, level)
+        root = name.split('.')[0]
+        if root not in self.ALLOWED_MODULES or level != 0:
+            raise ImportError(f"import of '{name}' is not allowed in code_executor")
+        return __import__(name, globals, locals, fromlist, level)
+
+    def _build_restricted_globals(self, out: StringIO):
         g = dict(safe_globals)
         g['__builtins__'] = dict(safe_builtins)
         g['__builtins__'].update(self._extra_builtins)
+        g['__builtins__']['__import__'] = self._guarded_import
+        g['__name__'] = '__code_executor__'
+        g['__metaclass__'] = type
+        g['_getattr_'] = safer_getattr
         g['_getiter_'] = default_guarded_getiter
         g['_getitem_'] = default_guarded_getitem
         g['_iter_unpack_sequence_'] = guarded_iter_unpack_sequence
+        g['_unpack_sequence_'] = guarded_unpack_sequence
         g['_write_'] = full_write_guard
-        # Whitelisted modules -- deliberately small. Anything needing file,
-        # network, subprocess, or os access is out of scope for this tool
-        # by design, not by oversight.
+        g['_inplacevar_'] = _inplacevar
+
+        class _Printer:
+            # RestrictedPython rewrites print(...) to _print_(_getattr_)._call_print(...)
+            def __init__(self, _getattr_=None):
+                pass
+
+            def _call_print(self, *objects, **kw):
+                kw.pop('file', None)
+                print(*objects, file=out, **kw)
+
+        g['_print_'] = _Printer
         g['np'] = np
         g['math'] = math
         return g
 
-    def _run_with_timeout(self, byte_code, restricted_globals, local_ns):
-        """Run compiled code with a wall-clock timeout so a runaway loop
-        (accidental or adversarial) can't hang the whole request."""
-        import signal
+    def _run_with_timeout(self, byte_code, namespace):
+        """Wall-clock timeout that works on Windows too (the old version used
+        signal.SIGALRM, which does not exist on Windows, so *every* call
+        failed there). A trace hook checks the deadline on each executed line
+        of the sandboxed code; that bounds runaway Python loops."""
+        deadline = time.monotonic() + self.timeout_seconds
 
-        def _handler(signum, frame):
-            raise TimeoutError(f"code_executor exceeded {self.timeout_seconds}s timeout")
+        def tracer(frame, event, arg):
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"code_executor exceeded {self.timeout_seconds}s timeout")
+            return tracer
 
-        # signal-based timeout only works on the main thread in Unix; if this
-        # tool is ever called from a worker thread, swap this for a
-        # subprocess-based timeout instead.
-        old_handler = signal.signal(signal.SIGALRM, _handler)
-        signal.setitimer(signal.ITIMER_REAL, self.timeout_seconds)
+        old = sys.gettrace()
+        sys.settrace(tracer)
         try:
-            exec(byte_code, restricted_globals, local_ns)
+            exec(byte_code, namespace)
         finally:
-            signal.setitimer(signal.ITIMER_REAL, 0)
-            signal.signal(signal.SIGALRM, old_handler)
+            sys.settrace(old)
 
     def execute(self, code: str, **kwargs) -> Dict[str, Any]:
-        """
-        Execute Python code in a RestrictedPython sandbox with a timeout.
+        """Execute Python code in a RestrictedPython sandbox with a timeout.
 
         Args:
-            code: Python code to execute
+            code: Python code to execute. Anything printed is returned as
+                  `output`; a top-level variable named `result` is returned
+                  as `result`.
         """
-        old_stdout = sys.stdout
-        sys.stdout = captured_output = StringIO()
-
         try:
             byte_code = compile_restricted(code, filename='<code_executor>', mode='exec')
         except SyntaxError as e:
-            sys.stdout = old_stdout
             raise RuntimeError(f"code_executor rejected code (syntax/restricted construct): {e}") from e
 
-        restricted_globals = self._build_restricted_globals()
-        local_ns: Dict[str, Any] = {}
-
+        out = StringIO()
+        namespace = self._build_restricted_globals(out)
+        reserved = set(namespace)
+        # Optional persistent state (notebook-style): variables/imports from
+        # earlier code blocks of the same solution stay visible.
+        state = kwargs.get('state')
+        if isinstance(state, dict):
+            namespace.update(state)
         try:
-            self._run_with_timeout(byte_code, restricted_globals, local_ns)
-            output = captured_output.getvalue()
-            result_value = local_ns.get('result', None)
-
-            return {
-                "code": code,
-                "output": output,
-                "result": result_value,
-                "variables": {k: str(v) for k, v in local_ns.items()
-                              if not k.startswith('_')}
-            }
+            # Single namespace (globals == locals) so functions defined in the
+            # snippet can see other top-level names, like a normal script.
+            self._run_with_timeout(byte_code, namespace)
         except Exception as e:
-            # Propagate as a real failure -- do not swallow errors as a
-            # "successful" call with a None result.
-            raise RuntimeError(f"code_executor failed: {e}") from e
-        finally:
-            sys.stdout = old_stdout
+            raise RuntimeError(f"code_executor failed: {type(e).__name__}: {e}") from e
+
+        user_vars = {k: v for k, v in namespace.items() if k not in reserved and not k.startswith('_')}
+        if isinstance(state, dict):
+            state.update(user_vars)
+        return {
+            "code": code,
+            "output": out.getvalue(),
+            "result": user_vars.get('result', None),
+            "variables": {k: str(v)[:200] for k, v in user_vars.items()
+                          if not callable(v) and not hasattr(v, '__spec__')},
+        }
 
     def format_result(self, result: Dict[str, Any]) -> str:
         """Format for model injection"""

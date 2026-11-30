@@ -1,0 +1,11 @@
+944 training examples
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+step 1/60 loss 0.0668 lr 6.67e-06 0.5m eta 28.5m
+step 11/60 loss 0.0744 lr 1.90e-05 6.0m eta 26.9m
+step 21/60 loss 0.0632 lr 1.55e-05 12.0m eta 22.3m
+step 31/60 loss 0.0558 lr 1.03e-05 21.0m eta 19.6m
+step 41/60 loss 0.0734 lr 5.00e-06 30.9m eta 14.3m
+step 51/60 loss 0.0549 lr 1.21e-06 39.7m eta 7.0m
+step 60/60 loss 0.0682 lr 0.00e+00 48.6m eta 0.0m
+saved models/lora_adapter_v3

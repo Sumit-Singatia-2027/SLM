@@ -1,0 +1,10 @@
+Using the latest cached version of the dataset since gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at C:\Users\Lenovo\.cache\huggingface\datasets\gsm8k\main\0.0.0\740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Sep  9 16:08:53 2026).
+✅ Registered tool: sympy_solver
+✅ Registered tool: numpy_calculator
+✅ Registered tool: code_executor
+64/200 acc=0.906 18.8m
+128/200 acc=0.914 40.2m
+192/200 acc=0.891 67.8m
+200/200 acc=0.895 70.8m
+RESULT {"label": "tools_v2_maj5_200", "mode": "tools", "adapter": "models/lora_adapter", "n": 200, "accuracy": 0.895, "seconds": 4250.0, "sec_per_problem": 21.25, "frac_using_tools": 1.0}
